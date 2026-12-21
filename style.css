@@ -1,0 +1,416 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: "Lora", serif;
+    cursor: none !important;
+}
+
+html,
+body {
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+header {
+    height: 80px;
+    background-color: #073828;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+main {
+    background-image: url(images/NewYear.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: calc(100vh - 80px);
+    width: 100vw;
+}
+
+.timer {
+    color: white;
+    font-size: 25px;
+    display: flex;
+    position: absolute;
+    top: 48%;
+    left: 45%;
+    user-select: none;
+    cursor: default;
+}
+
+.timer_second,
+.timer_minute,
+.timer_hour,
+.timer_day {
+    width: 130px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid white;
+    border-radius: 20px;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.colon {
+    padding-inline: 1.1vw;
+}
+
+.title {
+    color: white;
+    font-size: 40px;
+    text-align: center;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        #fffafa 10%,
+        #ff2424 25%,
+        #ff4b16 45%,
+        #ff941f 65%,
+        #ffd36a 82%,
+        transparent 100%
+    );
+    box-shadow:
+        0 0 5px 2px rgba(255, 60, 30, 0.8),
+        0 0 12px 4px rgba(255, 120, 25, 0.5);
+}
+
+.particle::before {
+    content: "";
+    position: absolute;
+    width: 450%;
+    height: 450%;
+    left: -175%;
+    top: -175%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg 42deg,
+        rgba(255, 235, 190, 1) 43deg 47deg,
+        transparent 48deg 45deg
+    );
+    mask-image: radial-gradient(
+        circle,
+        black 0%,
+        rgba(0, 0, 0, 0.6) 20%,
+        transparent 50%
+    );
+    filter: blur(0.5px);
+}
+
+#fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 11;
+}
+
+#snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#cursorParticle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#snowToggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 11;
+    padding: 10px 20px;
+    border: 2px solid white;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    user-select: none;
+    cursor: pointer;
+}
+
+#snowToggle:hover {
+    transform: scale(1.03);
+    border: 3px solid white;
+}
+
+#custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    background-image: url("./images/Сursor.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 100000;
+    transform: translate(-10px, -5px);
+    transition: opacity 0.2s ease;
+}
+
+.soundButton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 3px solid white;
+    border-radius: 10px;
+    user-select: none;
+}
+
+.soundToggle {
+    background-color: #062c1f;
+    padding: 10px 10px;
+    border: none;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.soundToggle:hover {
+    filter: brightness(1.8);
+}
+
+.arrowToggle {
+    font-size: 25px;
+    color: white;
+    background-color: #062c1f;
+    padding: 10px 5px;
+    border: none;
+    border-left: 2px solid white;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.arrowToggle:hover {
+    font-weight: 600;
+    filter: brightness(1.8);
+}
+
+.soundIcon {
+    width: 32px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+
+.soundList {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    min-width: 200px;
+    margin-top: 10px;
+    background-color: #062c1f;
+    border: 3px solid white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.soundList.active {
+    display: flex;
+}
+
+.sound.playing {
+    background-color: #14543c;
+}
+
+.sound {
+    padding: 12px 15px;
+    background-color: #003d28;
+    color: white;
+    border: none;
+    border-bottom: 1px solid white;
+    font-weight: 600;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sound:hover {
+    background-color: #14543c;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        #fffafa 10%,
+        #ff2424 25%,
+        #ff4b16 45%,
+        #ff941f 65%,
+        #ffd36a 82%,
+        transparent 100%
+    );
+}
+
+.particle::before {
+    content: "";
+    position: absolute;
+    width: 450%;
+    height: 450%;
+    left: -175%;
+    top: -175%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg 42deg,
+        rgba(255, 235, 190, 1) 43deg 47deg,
+        transparent 48deg 45deg
+    );
+    mask-image: radial-gradient(
+        circle,
+        black 0%,
+        rgba(0, 0, 0, 0.6) 20%,
+        transparent 50%
+    );
+    filter: blur(0.5px);
+}
+
+@media (max-width: 1250px) {
+    .timer {
+        left: 42%;
+        font-size: 22px;
+    }
+    .timer_second,
+    .timer_minute,
+    .timer_hour,
+    .timer_day {
+        width: 110px;
+        height: 55px;
+        border-radius: 16px;
+    }
+    .title {
+        font-size: 35px;
+    }
+}
+
+@media (max-width: 992px) {
+    .timer {
+        font-size: 16px;
+    }
+    .timer_second,
+    .timer_minute,
+    .timer_hour,
+    .timer_day {
+        width: 84px;
+        height: 42px;
+    }
+    .title {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        background-position: 33% center;
+    }
+    .timer {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .timer_second,
+    .timer_minute,
+    .timer_hour,
+    .timer_day {
+        width: 80px;
+        height: 40px;
+    }
+
+    .soundToggle {
+        padding: 9px 9px;
+    }
+
+    .soundIcon {
+        width: 30px;
+    }
+
+    .arrowToggle {
+        font-size: 22px;
+        padding: 9px 4px;
+    }
+}
+
+@media (max-width: 500px) {
+    .timer {
+        font-size: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .timer_second,
+    .timer_minute,
+    .timer_hour,
+    .timer_day {
+        border-radius: 12px;
+        width: 60px;
+        height: 35px;
+    }
+    .title {
+        font-size: 25px;
+    }
+    .soundButton {
+        border: 2px solid white;
+    }
+    .soundToggle {
+        padding: 9px 7px;
+    }
+    .soundIcon {
+        width: 28px;
+    }
+    .arrowToggle {
+        font-size: 22x;
+        padding: 8px 3px;
+    }
+    #snowToggle {
+        padding: 7px 14px;
+    }
+    main {
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+@media (max-width: 425px) {
+    .title {
+        max-width: 200px;
+    }
+    main {
+        background-position: 33% center;
+    }
+}
