@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратный отсчёт до Нового Года</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:wght@612&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <div class="soundButton">
+        <button class="soundToggle">
+            <img src="images/VolumeOff.png" alt="Звук" class="soundIcon">
+        </button>
+        <button class="arrowToggle">></button>
+            <div class="soundList">
+                <button class="sound" data-sound="0">Jingle Bell Rock</button>
+                <button class="sound" data-sound="1">Let It Snow! Let It Snow! Let It Snow!</button>
+                <button class="sound" data-sound="2">Rockin' Around the Christmas Tree</button>
+                <button class="sound" data-sound="3">It's the Most Wonderful Time of the Year</button>
+                <button class="sound" data-sound="4">Holly Jolly Christmas</button>
+            </div>
+    </div>
+    <h1 class="title">До Нового Года осталось</h1>
+</header>
+    <main>
+        <div class="timer">
+            <h1 class="timer_day"></h1>
+            <h1 class="colon">:</h1>
+            <h1 class="timer_hour"></h1>
+            <h1 class="colon">:</h1>
+            <h1 class="timer_minute"></h1>
+            <h1 class="colon">:</h1>
+            <h1 class="timer_second"></h1>
+        </div>
+    </main>
+    <button id="snowToggle">Выключить снег</button>
+    <canvas id="snow"></canvas>
+    <canvas id="fireworks"></canvas>
+    <div id="custom-cursor"></div>
+    <div id="particles"></div>
+    <script src="script.js?v=2"></script>
+</body>
+</html>
